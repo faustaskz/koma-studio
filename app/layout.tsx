@@ -1,23 +1,35 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display, Onest, Doto } from "next/font/google";
 import "./globals.css";
-import ConsultationPopup from "@/components/ConsultationPopup";
 
+// "latin-ext" reikalingas lietuviškoms raidėms (ą č ę ė į š ų ū ž)
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
 });
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   style: ["italic"],
   weight: ["400", "700"],
+});
+
+// Naujo dizaino šriftai
+const onest = Onest({
+  variable: "--font-onest",
+  subsets: ["latin", "latin-ext"],
+});
+
+const doto = Doto({
+  variable: "--font-doto",
+  subsets: ["latin", "latin-ext"],
+  weight: ["700", "900"],
 });
 
 const BASE_URL = "https://www.koma-studio.lt";
@@ -76,11 +88,10 @@ export default function RootLayout({
     <html
       lang="lt"
       data-theme="dark"
-      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${onest.variable} ${doto.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
         {children}
-        <ConsultationPopup />
       </body>
     </html>
   );

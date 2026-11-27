@@ -6,10 +6,10 @@ export const metadata: Metadata = {
   description:
     'Peržiūrėkite KOMA Studio sukurtas svetaines ir projektus. Realūs rezultatai — nuo reprezentacinių svetainių iki el. parduotuvių.',
   alternates: {
-    canonical: 'https://koma-studio.lt/darbai',
+    canonical: 'https://www.koma-studio.lt/darbai',
   },
   openGraph: {
-    url: 'https://koma-studio.lt/darbai',
+    url: 'https://www.koma-studio.lt/darbai',
     title: 'Mūsų darbai | KOMA Studio',
     description:
       'Peržiūrėkite KOMA Studio sukurtas svetaines ir projektus. Realūs rezultatai — nuo reprezentacinių svetainių iki el. parduotuvių.',

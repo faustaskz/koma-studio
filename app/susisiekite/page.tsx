@@ -6,10 +6,10 @@ export const metadata: Metadata = {
   description:
     'Susisiekite su KOMA Studio. Atsakysime per 24 val. ir aptarsime, kaip galėtume padėti sukurti jūsų svetainę.',
   alternates: {
-    canonical: 'https://koma-studio.lt/susisiekite',
+    canonical: 'https://www.koma-studio.lt/susisiekite',
   },
   openGraph: {
-    url: 'https://koma-studio.lt/susisiekite',
+    url: 'https://www.koma-studio.lt/susisiekite',
     title: 'Susisiekite | KOMA Studio',
     description:
       'Susisiekite su KOMA Studio. Atsakysime per 24 val. ir aptarsime, kaip galėtume padėti sukurti jūsų svetainę.',

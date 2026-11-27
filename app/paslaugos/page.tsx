@@ -6,10 +6,10 @@ export const metadata: Metadata = {
   description:
     'WordPress, Framer ir AI svetainių kūrimas. Profesionalus web dizainas, SEO optimizacija ir greitas hostingas jūsų verslui.',
   alternates: {
-    canonical: 'https://koma-studio.lt/paslaugos',
+    canonical: 'https://www.koma-studio.lt/paslaugos',
   },
   openGraph: {
-    url: 'https://koma-studio.lt/paslaugos',
+    url: 'https://www.koma-studio.lt/paslaugos',
     title: 'Paslaugos | KOMA Studio',
     description:
       'WordPress, Framer ir AI svetainių kūrimas. Profesionalus web dizainas, SEO optimizacija ir greitas hostingas jūsų verslui.',
