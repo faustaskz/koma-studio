@@ -17,6 +17,9 @@ import ContactForm from '@/components/ContactForm';
 import { SERVICES, CONTACT_EMAIL } from '@/components/koma/data';
 
 /* ── Simbolių juostos ant peizažų ── */
+/* Hero fonas: 'mesh' — spalvų gradientas, 'hills' — ankstesnės kalvos su ASCII juostomis */
+const HERO_BG: 'mesh' | 'hills' = 'mesh';
+
 const HERO_BANDS: AsciiBand[] = [
   { y: 0.6, x0: 0, x1: 0.3, amp: 0.018, waves: 0.9, thick: 26, tilt: 0.05, phase: 0.4 },
   { y: 0.7, x0: 0, x1: 0.22, amp: 0.014, waves: 0.7, thick: 18, tilt: 0.03, phase: 2.1 },
@@ -55,17 +58,45 @@ const WHY = [
 const WORK = [
   {
     title: 'Sell-Auto',
-    desc: 'Automobilių paieškos ir atvežimo pagal užsakymą svetainė — aiškus procesas nuo paieškos iki registracijos.',
-    img: '/sellauto.webp',
-    url: 'Pagrindinis puslapis',
-    tags: [{ t: 'Svetainė', c: 'green' }, { t: 'Dizainas', c: 'blue' }],
+    desc: 'Automobilių užsakymo ir parvežimo iš Europos svetainė — nuo paieškos iki parvežimo.',
+    img: '/work/sellauto.webp',
+    url: 'sell-auto.lt',
+    tags: [{ t: 'Svetainė', c: 'green' }, { t: 'Automobiliai', c: 'blue' }],
   },
   {
-    title: 'Kamitra ir Ko',
-    desc: 'Infrastruktūros ir statybos įmonės svetainė, pristatanti paslaugas ir patirtį.',
-    img: '/kamitra.webp',
-    url: 'Pagrindinis puslapis',
+    title: 'Innomode',
+    desc: 'Saulės elektrinių, energijos kaupiklių ir EV įkrovimo sprendimų įmonės svetainė.',
+    img: '/work/innomode.webp',
+    url: 'innomode.lt',
+    tags: [{ t: 'Svetainė', c: 'green' }, { t: 'Energetika', c: 'sand' }],
+  },
+  {
+    title: 'Artvomit Studios',
+    desc: 'Londono kūrybinės studijos, kuriančios TV, kino ir reklamos projektus, svetainė.',
+    img: '/work/artvomit.webp',
+    url: 'artvomitstudios.com',
+    tags: [{ t: 'Svetainė', c: 'green' }, { t: 'Kūryba', c: 'pink' }],
+  },
+  {
+    title: 'EKIE namas',
+    desc: 'Namų projektavimo ir statybos visoje Lietuvoje svetainė.',
+    img: '/work/ekie.webp',
+    url: 'ekie.lt',
     tags: [{ t: 'Svetainė', c: 'green' }, { t: 'Statyba', c: 'sand' }],
+  },
+  {
+    title: 'Kretingos architektūros studija',
+    desc: 'Architektūros studijos svetainė, kurioje pagrindinis dėmesys — projektams.',
+    img: '/work/architektura.webp',
+    url: 'architekturos-studija.lt',
+    tags: [{ t: 'Svetainė', c: 'green' }, { t: 'Architektūra', c: 'blue' }],
+  },
+  {
+    title: 'Vivasend',
+    desc: 'Naujienlaiškių siuntimo platformos svetainė.',
+    img: '/work/vivasend.webp',
+    url: 'vivasend.lt',
+    tags: [{ t: 'Svetainė', c: 'green' }, { t: 'SaaS', c: 'pink' }],
   },
 ];
 
@@ -90,14 +121,25 @@ export default function Home() {
       <main>
         {/* ═════ HERO ═════ */}
         <div className="k-hero-wrap">
-          <section className="k-hero k-hero--home" aria-labelledby="hero-title">
-            <div className="k-hero__bg k-hero__bg--full">
-              <Image src="/scenes/hero-hills-v2.webp" alt="" fill preload sizes="100vw" />
-            </div>
-            <div className="k-hero__ascii"><AsciiField bands={HERO_BANDS} /></div>
+          <section className={`k-hero k-hero--home${HERO_BG === 'mesh' ? ' k-hero--mesh' : ''}`} aria-labelledby="hero-title">
+            {HERO_BG === 'mesh' ? (
+              <div className="k-mesh" aria-hidden="true">
+                <span className="k-mesh__blob k-mesh__blob--violet" />
+                <span className="k-mesh__blob k-mesh__blob--blue" />
+                <span className="k-mesh__blob k-mesh__blob--peach" />
+                <span className="k-mesh__blob k-mesh__blob--white" />
+              </div>
+            ) : (
+              <>
+                <div className="k-hero__bg k-hero__bg--full">
+                  <Image src="/scenes/hero-hills-v2.webp" alt="" fill preload sizes="100vw" />
+                </div>
+                <div className="k-hero__ascii"><AsciiField bands={HERO_BANDS} /></div>
+              </>
+            )}
 
             <div className="k-hero__copy">
-              <h1 id="hero-title" className="k-h1">Reklama ir svetainės, kurios atneša klientų</h1>
+              <h1 id="hero-title" className="k-h1">Reklama ir svetainės, <span className="k-accent">kurios atneša klientų</span></h1>
               <p className="k-lead">
                 Google Ads, Meta Ads, SEO ir modernių svetainių kūrimas — viena komanda, aiški strategija ir pamatuojami rezultatai.
               </p>
@@ -205,52 +247,44 @@ export default function Home() {
                 </div>
               </div>
 
-              <div className="k-work-grid">
-                <article className="k-work k-work--big k-reveal">
-                  <div className="k-work__shot">
-                    <div className="k-work__chrome"><i /><i /><i /><span>{WORK[0].url}</span></div>
-                    <Image src={WORK[0].img} alt={`${WORK[0].title} svetainės pagrindinis puslapis`} width={2834} height={1446} sizes="(max-width: 960px) 100vw, 55vw" />
-                  </div>
-                  <div className="k-work__body">
-                    <div>
-                      <h3 className="k-work__t">{WORK[0].title}</h3>
-                      <p className="k-work__d">{WORK[0].desc}</p>
-                    </div>
-                    <div className="k-work__tags">
-                      {WORK[0].tags.map((t) => <span key={t.t} className={`k-tag k-tag--${t.c}`}>{t.t}</span>)}
-                    </div>
-                  </div>
-                </article>
-
-                <div className="k-work-col">
-                  <article className="k-work k-reveal" data-d="1">
+              <div className="k-works">
+                {WORK.map((w, i) => (
+                  <a
+                    key={w.url}
+                    href={`https://${w.url}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="k-work k-reveal"
+                    data-d={String(i % 3)}
+                    aria-label={`${w.title} — atidaryti ${w.url} naujame lange`}
+                  >
                     <div className="k-work__shot">
-                      <div className="k-work__chrome"><i /><i /><i /><span>{WORK[1].url}</span></div>
-                      <Image src={WORK[1].img} alt={`${WORK[1].title} svetainės pagrindinis puslapis`} width={2836} height={1456} sizes="(max-width: 960px) 100vw, 45vw" />
+                      <div className="k-work__chrome"><i /><i /><i /><span>{w.url}</span><ArrowUpRight aria-hidden="true" /></div>
+                      <Image src={w.img} alt={`${w.title} svetainės pagrindinis puslapis`} width={1600} height={900} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 33vw" />
                     </div>
                     <div className="k-work__body">
                       <div>
-                        <h3 className="k-work__t">{WORK[1].title}</h3>
-                        <p className="k-work__d">{WORK[1].desc}</p>
+                        <h3 className="k-work__t">{w.title}</h3>
+                        <p className="k-work__d">{w.desc}</p>
                       </div>
                       <div className="k-work__tags">
-                        {WORK[1].tags.map((t) => <span key={t.t} className={`k-tag k-tag--${t.c}`}>{t.t}</span>)}
+                        {w.tags.map((t) => <span key={t.t} className={`k-tag k-tag--${t.c}`}>{t.t}</span>)}
                       </div>
                     </div>
-                  </article>
-
-                  <Link href="#kontaktai" className="k-work k-work--cta k-reveal" data-d="2">
-                    <span className="k-dotword" aria-hidden="true">JŪSŲ<br />PROJEKTAS</span>
-                    <div className="k-work__body">
-                      <div>
-                        <h3 className="k-work__t">Kitas galite būti jūs</h3>
-                        <p className="k-work__d">Papasakokite apie savo idėją — pasiūlysime, nuo ko pradėti.</p>
-                      </div>
-                      <span className="k-btn k-btn--white k-btn--sm">Pradėkime <ArrowUpRight aria-hidden="true" /></span>
-                    </div>
-                  </Link>
-                </div>
+                  </a>
+                ))}
               </div>
+
+              <Link href="#kontaktai" className="k-work k-work--cta k-work--strip k-reveal">
+                <span className="k-dotword" aria-hidden="true">JŪSŲ PROJEKTAS</span>
+                <div className="k-work__body">
+                  <div>
+                    <h3 className="k-work__t">Kitas galite būti jūs</h3>
+                    <p className="k-work__d">Papasakokite apie savo idėją — pasiūlysime, nuo ko pradėti.</p>
+                  </div>
+                  <span className="k-btn k-btn--white k-btn--sm">Pradėkime <ArrowUpRight aria-hidden="true" /></span>
+                </div>
+              </Link>
             </div>
           </section>
 

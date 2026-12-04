@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState } from 'react';
 import { Search, ArrowUp, ArrowUpRight } from 'lucide-react';
 import type { ServiceKey } from './data';
 
@@ -79,25 +79,6 @@ const META: Record<ServiceKey, { query: string; found: string }> = {
   seo: { query: 'Raktažodžių pozicijos · Google.lt', found: 'Organinis srautas ' + DATA.seo.traffic + ' per 6 mėn.' },
   web: { query: 'jusuverslas.lt', found: 'PageSpeed Insights · mobilus' },
 };
-
-/* Paprastas JSON sintaksės paryškinimas */
-function JsonView({ value }: { value: unknown }) {
-  const json = JSON.stringify(value, null, 2);
-  const parts: ReactNode[] = [];
-  const re = /("(?:\\.|[^"\\])*")(\s*:)?|\b(-?\d+(?:\.\d+)?)\b|\b(true|false|null)\b/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  let i = 0;
-  while ((m = re.exec(json))) {
-    if (m.index > last) parts.push(json.slice(last, m.index));
-    if (m[1]) parts.push(<span key={i++} className={m[2] ? 'k' : 's'}>{m[1]}</span>, m[2] ?? '');
-    else if (m[3]) parts.push(<span key={i++} className="n">{m[3]}</span>);
-    else if (m[4]) parts.push(<span key={i++} className="b">{m[4]}</span>);
-    last = re.lastIndex;
-  }
-  parts.push(json.slice(last));
-  return <pre className="k-code">{parts}</pre>;
-}
 
 function Gauge({ v }: { v: number }) {
   const r = 34, c = 2 * Math.PI * r;
@@ -207,7 +188,6 @@ function Visual({ tab }: { tab: ServiceKey }) {
 
 export default function HeroDemo({ initial = 'google', single = false }: { initial?: ServiceKey; single?: boolean }) {
   const [tab, setTab] = useState<ServiceKey>(initial);
-  const [mode, setMode] = useState<'visual' | 'json'>('visual');
   const id = useId();
 
   return (
@@ -248,13 +228,9 @@ export default function HeroDemo({ initial = 'google', single = false }: { initi
           <div className="k-demo__meta">
             <span>{META[tab].found}</span>
             <span className="k-demo__note">Iliustracinis pavyzdys</span>
-            <div className="k-seg" role="group" aria-label="Rodinys">
-              <button type="button" aria-pressed={mode === 'visual'} onClick={() => setMode('visual')}>Vaizdas</button>
-              <button type="button" aria-pressed={mode === 'json'} onClick={() => setMode('json')}>JSON</button>
-            </div>
           </div>
-          <div key={tab + mode} className="k-fade-swap">
-            {mode === 'visual' ? <Visual tab={tab} /> : <JsonView value={DATA[tab]} />}
+          <div key={tab} className="k-fade-swap">
+            <Visual tab={tab} />
           </div>
         </div>
       </div>
